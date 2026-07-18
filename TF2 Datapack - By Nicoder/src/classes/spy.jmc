@@ -63,7 +63,11 @@ make_weapon(
 JMC.python(`
 make_weapon(
     Class.SPY, slot=1, name='Sapper',
-    base_item='minecraft:white_dye'
+	attributes={
+		'clip': 1, 'damage': 0,
+		'sap': {}
+	},
+	controls={'reload': 0}
 )
 `, jmc=true);
 
@@ -157,7 +161,8 @@ class Class.Spy {
         lookup::equipment = @s::equipment;
         tf2.primary_maxClip:@s = tf2.primary_clip:@s = lookup::inventory[0].components.minecraft:custom_data.attributes.clip;
         tf2.primary_maxAmmo:@s = tf2.primary_ammo:@s = lookup::inventory[0].components.minecraft:custom_data.attributes.ammo;
-        tf2.secondary_maxClip:@s = tf2.secondary_clip:@s = tf2.secondary_maxAmmo:@s = tf2.secondary_ammo:@s = 0;
+        tf2.secondary_maxClip:@s = tf2.secondary_clip:@s = lookup::inventory[1].components.minecraft:custom_data.attributes.clip;
+        tf2.secondary_maxAmmo:@s = tf2.secondary_ammo:@s = lookup::inventory[1].components.minecraft:custom_data.attributes.ammo;
         tf2.cloak:@s = lookup::equipment.offhand.components.minecraft:custom_data.attributes.cloak_recharge * 20;
 
         // if (entity @s[tag=!tf2.dead]) {
@@ -321,6 +326,48 @@ class Class.Spy {
             clear @s white_dye[item_model="tf2:misc/head"];
             loot replace entity @s armor.head loot tf2:class/spy/head;
         }
+    }
+
+    function use_sapper() {
+        tf2.team:$current = tf2.team:@s;
+		tf2.batch_number:$current = tf2.batch_number:@s;
+
+		raycast::direction.del();
+		execute at @s anchored eyes positioned ^ ^ ^ run Raycast.informational();
+
+        lookup::sapper = @s::SelectedItem;
+		execute as @n[predicate=tf2:is_a_building, tag=iris.targeted_entity, tag=!tf2.sapped, distance=..3] 
+                if score @s tf2.batch_number = $current tf2.batch_number
+		        unless score @s tf2.team = $current tf2.team 
+                run this.place_sapper();
+        tag @e[predicate=tf2:is_a_building] remove tf2.enemy_building;
+    }
+    function place_sapper() {
+        tag @s add tf2.sapped;
+        summon item_display ~ ~ ~ {Tags: ["tf2.sapper", "tf2.new"], item: {id: "minecraft:white_dye", Count:1b}, transformation: {
+            right_rotation: [0.0f, 0.0f, 0.0f, 1.0f],
+            scale: [1.0f, 1.0f, 1.0f],
+            left_rotation: [0.0f, 0.0f, 0.0f, 1.0f],
+            translation: [0.0f, 2.0f, 0.0f]
+        }};
+        loot replace entity @n[tag=tf2.sapper,tag=tf2.new] contents loot tf2:class/spy/sapper;
+        ride @n[tag=tf2.sapper,tag=tf2.new] mount @s;
+        tag @n[tag=tf2.sapper,tag=tf2.new] remove tf2.new;
+    }
+    function sap_building() {
+        // WIP
+        lookup::damages << {
+            cause: _MIN_INT_, 
+            kill_verb: "was sapped"
+        };
+        $damage := 2 + (xrroou1m8_p_join:$__global__ % -4);
+        $damage > 1;
+        lookup::damages[-1].amount = $damage;
+        lookup::damages[-1].target = tf2.player.id:@s;
+    }
+    function sapper.die() {
+        execute on vehicle run tag @s remove tf2.sapped;
+        kill @s;
     }
 
     class nametag {

@@ -1,2 +1,2 @@
-execute on vehicle run kill @s
+execute on passengers run kill @s[tag=tf2.sapper]
 kill @s

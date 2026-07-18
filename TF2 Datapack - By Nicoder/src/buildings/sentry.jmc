@@ -43,6 +43,7 @@ class building.sentry {
             tf2.building.owner:@s = $id;
             tf2.batch_number:@s = $batch;
             tf2.hitbox:@s = 1500;
+            tf2.hitbox_y:@s = 750;
             tf2.health:@s = 150;
             tag @s remove tf2.new;
         }
@@ -52,12 +53,15 @@ class building.sentry {
         tag @s remove tf2.new;
 
         // execute as @e[type=item_display, tag=tf2.can_be_shot] run tellraw @a {"nbt":"Tags", "entity":"@s", "color": "yellow"};
+        if (entity @s[tag=tf2.sapped]) {
+            Class.Spy.sap_building();
+        }
 
         if (tf2.building.target:@s != tf2.building.target:@s) {
-            execute at @s run this.find_target();
+            execute at @s[tag=!tf2.sapped] run this.find_target();
         }
         else {
-            execute at @s run this.track_target();
+            execute at @s[tag=!tf2.sapped] run this.track_target();
         }
         // execute as @e[type=item_display, tag=tf2.can_be_shot] run tellraw @a {"nbt":"Tags", "entity":"@s", "color": "gold"};
 
@@ -222,6 +226,7 @@ class building.sentry {
         return false;
     }
     function die() {
+        execute on passengers run kill @s[tag=tf2.sapper];
         execute on vehicle run kill @s;
         kill @s;
 

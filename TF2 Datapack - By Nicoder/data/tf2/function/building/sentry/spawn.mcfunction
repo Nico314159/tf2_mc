@@ -11,5 +11,6 @@ execute as @n[tag=tf2.new] run scoreboard players operation @s tf2.player.id = $
 execute as @n[tag=tf2.new] run scoreboard players operation @s tf2.building.owner = $id tf2.var
 execute as @n[tag=tf2.new] run scoreboard players operation @s tf2.batch_number = $batch tf2.var
 execute as @n[tag=tf2.new] run scoreboard players set @s tf2.hitbox 1500
+execute as @n[tag=tf2.new] run scoreboard players set @s tf2.hitbox_y 750
 execute as @n[tag=tf2.new] run scoreboard players set @s tf2.health 150
 execute as @n[tag=tf2.new] run tag @s remove tf2.new

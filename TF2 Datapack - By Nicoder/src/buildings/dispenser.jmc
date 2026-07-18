@@ -6,8 +6,7 @@ class building.dispenser {
     }
 
     function spawn() {
-        summon item_display ~ ~0.875 ~ {
-            Rotation: [0.0f, 0.0f],
+        summon item_display ~ ~.001 ~ {
             Tags: ["tf2.dispenser", 'tf2.can_be_shot', 'tf2.new'],
             CustomName: "Dispenser",
             CustomNameVisible: false,
@@ -20,10 +19,10 @@ class building.dispenser {
             },
             transformation: {
                 right_rotation: [0.0f, 0.0f, 0.0f, 1.0f],
-                scale: [1.75f, 1.75f, 1.75f],
+                scale: [1.5f, 1.5f, 1.5f],
                 left_rotation: [0.0f, 0.0f, 0.0f, 1.0f],
-                translation: [0.0f, 0.0f, 0.0f]
-            },
+                translation: [0.0f, 0.75f, 0.0f]
+            }
         };
         $id = tf2.player.id:@s;
         tf2.batch_number:@s = $batch = tf2.batch_number:@s;
@@ -36,7 +35,8 @@ class building.dispenser {
             tf2.player.id:@s = tf2.player.id:$global;
             tf2.building.owner:@s = $id;
             tf2.batch_number:@s = $batch;
-            tf2.hitbox:@s = 1500;
+            tf2.hitbox:@s = 1200;
+            tf2.hitbox_y:@s = 2000;
             tf2.health:@s = 150;
             tag @s remove tf2.new;
         }
@@ -50,7 +50,7 @@ class building.dispenser {
         }
         
         if (entity @s[tag=tf2.sapped]) {
-            return fail;
+            return run Class.Spy.sap_building();
         } 
         
         tf2.team:$temp = tf2.team:@s;
@@ -137,7 +137,7 @@ class building.dispenser {
     }
     
     function die() {
-        execute on vehicle run kill @s;
+        execute on passengers run kill @s[tag=tf2.sapper];
         kill @s;
     }
 }

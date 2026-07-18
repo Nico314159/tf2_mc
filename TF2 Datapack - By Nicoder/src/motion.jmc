@@ -254,8 +254,8 @@ class Motion {
                     run iris.get_hitbox.item_display();
 
             execute align xyz
-                    positioned ~-0.001 ~-0.001 ~-0.001
-                    as @e[type=item_display,dx=0.002,dy=0.002,dz=0.002,predicate=tf2:is_a_building]
+                    positioned ~-1.001 ~-1.001 ~-1.001
+                    as @e[type=item_display,dx=1.002,dy=1.002,dz=1.002,predicate=tf2:is_a_building]
                     unless score @s tf2.team = $temp tf2.team
                     at @s 
                     run iris.get_hitbox.item_display();
