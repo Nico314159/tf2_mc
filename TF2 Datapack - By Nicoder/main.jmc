@@ -82,7 +82,7 @@ class Damage {
         $cause  = lookup::damages[-1].cause;
         $target = lookup::damages[-1].target;
         $amount = lookup::damages[-1].amount;
-        $instakill = lookup::damage[-1].instakill;
+        $instakill = lookup::damages[-1].instakill;
 
         execute as @a[tag=tf2.is_playing]
                 if score @s tf2.player.id
