@@ -159,7 +159,6 @@ class Damage {
             tag @s remove tf2.overheal;
         }
         this.display();
-        Text.tellraw(@a, "&<yellow,$amount>");
 
         if (tf2.health:@s > 0) {
             return run this.hit_sfx();

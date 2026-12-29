@@ -361,10 +361,10 @@ class Class.Spy {
     function sap_building() {
         // WIP
         lookup::damages << {kill_verb: "sapped"};
+        // Damage is global timer mod -4, plus 2. This means each tick is 2, 1, 1, 1 in that order.
         $damage := 2 + (xrroou1m8_p_join:$__global__ % -4);
         $damage > 1;
         lookup::damages[-1].cause = $cause = execute on passengers run tf2.player.id:@s[tag=tf2.sapper];
-        printf("Cause = &<$cause>");
         execute on passengers 
                 as @e[type=#tf2:player_like] 
                 if score @s tf2.player.id = $cause tf2.var 
