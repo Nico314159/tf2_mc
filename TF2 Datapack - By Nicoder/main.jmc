@@ -144,7 +144,7 @@ class Damage {
             // For afterburn & fall damage
             damage @s 0.01 tf2:screenshake;
         }
-        execute as @n[tag=tf2.cause,predicate=tf2:is_a_building] run {
+        execute as @n[tag=tf2.cause,tag=tf2.sentry] run {
             Class.Engineer.identify_as_owner_of_building();
             tag @p[tag=tf2.owner] add tf2.cause;
             tag @p[tag=tf2.owner] remove tf2.owner;
