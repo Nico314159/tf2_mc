@@ -1,0 +1,33 @@
+class Killfeed {
+
+    @lazy function weapon_known() {
+        Text.tellraw(@a[tag=tf2.current], "&<@p[tag=tf2.cause]> &<kill_verb> &<victim_name> with &<weapon_name>");
+    }
+    @lazy function cause_known() {
+        Text.tellraw(@a[tag=tf2.current], "&<@p[tag=tf2.cause]> &<kill_verb> &<victim_name>");
+    }
+    @lazy function neither() {
+        Text.tellraw(@a[tag=tf2.current], "&<victim_name> &<kill_verb>");
+    }
+    function announce() {
+        lookup::victim_name = {"selector":"@s"};
+        if (predicate tf2:is_a_building) {
+            this.destroyed_building();
+        }
+        if (lookup::damages[-1].weapon) {
+            return run this.weapon_known();
+        }
+        if (entity @a[tag=tf2.cause]) {
+		    return run this.cause_known();
+        }
+        this.neither();
+    }
+
+    function destroyed_building() {
+        Class.Engineer.identify_as_owner_of_building();
+        lookup::victim_name = [{"selector":"@s"}, " (", {"selector":"@p[tag=tf2.owner]"}, ")"];
+        if (tf2.team:@s == 1) {lookup::victim_name[0].color = "red";}
+        if (tf2.team:@s == 2) {lookup::victim_name[0].color = "blue";}
+    }
+
+}

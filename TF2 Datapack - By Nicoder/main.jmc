@@ -76,6 +76,7 @@ function __tick__() {
     // execute as @e[type=item_display, tag=tf2.can_be_shot] run tellraw @a {"nbt":"Tags", "entity":"@s", "color": "dark_green"};
 }
 
+import "src/killfeed";
 class Damage {
     function iterate() {
         $cause  = lookup::damages[-1].cause;
@@ -144,7 +145,7 @@ class Damage {
             damage @s 0.01 tf2:screenshake;
         }
         execute as @n[tag=tf2.cause,predicate=tf2:is_a_building] run {
-            Building.Sentry.get_owner();
+            Class.Engineer.identify_as_owner_of_building();
             tag @p[tag=tf2.owner] add tf2.cause;
             tag @p[tag=tf2.owner] remove tf2.owner;
             vars::level = tf2.building.level:@s;
@@ -172,7 +173,7 @@ class Damage {
 		                 = $local tf2.batch_number 
 		               run tag @s add tf2.current;
 
-        this.death_message();
+        Killfeed.announce();
         execute unless entity @s[tag=tf2.cause]
                 as @a[tag=tf2.cause,predicate=!tf2:holding_melee] at @s
                 run playsound tf2:ding.kill player @s ~ ~ ~ 1.1 1 0.05;
@@ -182,28 +183,7 @@ class Damage {
 		
         Player.death();
     }
-    function death_message() {
-        lookup::victim_name = {"selector":"@s"};
-        if (predicate tf2:is_a_building) {
-            this.destroyed_building_message();
-        }
-        if (lookup::damages[-1].weapon) {
-            return run Text.tellraw(@a[tag=tf2.current], "&<@p[tag=tf2.cause]> &<kill_verb> &<victim_name> with &<weapon_name>");
-        }
-        if (entity @a[tag=tf2.cause]) {
-		    return run Text.tellraw(@a[tag=tf2.current], "&<@p[tag=tf2.cause]> &<kill_verb> &<victim_name>");
-        }
-        Text.tellraw(@a[tag=tf2.current], "&<victim_name> &<kill_verb>");
-    }
-    function destroyed_building_message() {
-        Building.sentry.get_owner();
-        if (tf2.team:@s == 1) {
-            lookup::victim_name = [{"selector":"@s","color":"red"}, " (", {"selector":"@p[tag=tf2.owner]"}, ")"];
-        }
-        if (tf2.team:@s == 2) {
-            lookup::victim_name = [{"selector":"@s","color":"blue"}, " (", {"selector":"@p[tag=tf2.owner]"}, ")"];
-        }
-    }
+    
     function try_merge_into_last() {
         if (!lookup::damages[]) {
             return false;

@@ -1,5 +1,5 @@
 data modify storage tf2:lookup victim_name set value {"selector":"@s"}
-execute if predicate tf2:is_a_building run function tf2:damage/destroyed_building_message
+execute if predicate tf2:is_a_building run function tf2:killfeed/destroyed_building
 execute if data storage tf2:lookup damages[-1].weapon run return run tellraw @a[tag=tf2.current] ["",{"selector":"@p[tag=tf2.cause]","type":"selector"},{"text":" "},{"type":"nbt","source":"storage","nbt":"damages[-1].kill_verb","interpret":true,"storage":"tf2:lookup"},{"text":" "},{"type":"nbt","source":"storage","nbt":"victim_name","interpret":true,"storage":"tf2:lookup"},{"text":" with "},{"type":"nbt","source":"storage","nbt":"damages[-1].weapon","interpret":true,"storage":"tf2:lookup"}]
 execute if entity @a[tag=tf2.cause] run return run tellraw @a[tag=tf2.current] ["",{"selector":"@p[tag=tf2.cause]","type":"selector"},{"text":" "},{"type":"nbt","source":"storage","nbt":"damages[-1].kill_verb","interpret":true,"storage":"tf2:lookup"},{"text":" "},{"type":"nbt","source":"storage","nbt":"victim_name","interpret":true,"storage":"tf2:lookup"}]
 tellraw @a[tag=tf2.current] ["",{"type":"nbt","source":"storage","nbt":"victim_name","interpret":true,"storage":"tf2:lookup"},{"text":" "},{"type":"nbt","source":"storage","nbt":"damages[-1].kill_verb","interpret":true,"storage":"tf2:lookup"}]

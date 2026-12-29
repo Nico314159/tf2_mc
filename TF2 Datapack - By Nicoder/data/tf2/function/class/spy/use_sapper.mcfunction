@@ -1,5 +1,6 @@
 scoreboard players operation $current tf2.team = @s tf2.team
 scoreboard players operation $current tf2.batch_number = @s tf2.batch_number
+scoreboard players operation $current tf2.player.id = @s tf2.player.id
 data remove storage tf2:raycast direction
 execute at @s anchored eyes positioned ^ ^ ^ run function tf2:raycast/informational
 data modify storage tf2:lookup sapper set from entity @s SelectedItem
