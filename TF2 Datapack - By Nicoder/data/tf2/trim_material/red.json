@@ -1,5 +1,5 @@
 {
-    "asset_name": "red",
+    "palette_id": "red",
     "description": {
         "color": "#DD3004",
         "translate": "trim_material.tf2.red"

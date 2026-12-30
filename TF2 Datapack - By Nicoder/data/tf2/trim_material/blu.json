@@ -1,5 +1,5 @@
 {
-    "asset_name": "blu",
+    "palette_id": "blu",
     "description": {
         "color": "#258474",
         "translate": "trim_material.tf2.blu"

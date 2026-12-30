@@ -1,5 +1,5 @@
 {
-    "asset_name": "red_uber",
+    "palette_id": "red_uber",
     "description": {
         "color": "#DD3004",
         "translate": "trim_material.tf2.red_uber"

@@ -240,7 +240,7 @@ new damage_type(screenshake) {
 }
 
 new trim_material(red) {
-    "asset_name": "red",
+    "palette_id": "red",
     "description": {
         "color": "#DD3004",
         "translate": "trim_material.tf2.red"
@@ -249,7 +249,7 @@ new trim_material(red) {
     "item_model_index": 0.01
 }
 new trim_material(blu) {
-    "asset_name": "blu",
+    "palette_id": "blu",
     "description": {
         "color": "#258474",
         "translate": "trim_material.tf2.blu"
@@ -258,7 +258,7 @@ new trim_material(blu) {
     "item_model_index": 0.02
 }
 new trim_material(red_uber) {
-    "asset_name": "red_uber",
+    "palette_id": "red_uber",
     "description": {
         "color": "#DD3004",
         "translate": "trim_material.tf2.red_uber"
@@ -267,7 +267,7 @@ new trim_material(red_uber) {
     "item_model_index": 0.01
 }
 new trim_material(blu_uber) {
-    "asset_name": "blu_uber",
+    "palette_id": "blu_uber",
     "description": {
         "color": "#258474",
         "translate": "trim_material.tf2.blu_uber"
