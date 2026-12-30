@@ -114,7 +114,7 @@ class Class.Scout {
         // printf("Y: &<player_motion.api.launch:$y>");
 		// printf("Z: &<player_motion.api.launch:$z>");
         // printf("");
-		function player_motion:api/launch_xyz;
+		function player_motion:api/enchantment/launch_global_xyz;
 
 		tf2.permanent.double_jumps:@s++;
 		tf2.can_double_jump:@s = false;

@@ -17,6 +17,6 @@ execute if predicate tf2:input/forward run scoreboard players operation $x playe
 execute if predicate tf2:input/forward run scoreboard players operation $z player_motion.api.launch += $cosine tf2.var
 execute if predicate tf2:input/backward run scoreboard players operation $x player_motion.api.launch += $sine tf2.var
 execute if predicate tf2:input/backward run scoreboard players operation $z player_motion.api.launch -= $cosine tf2.var
-function player_motion:api/launch_xyz
+function player_motion:api/enchantment/launch_global_xyz
 scoreboard players add @s tf2.permanent.double_jumps 1
 scoreboard players set @s tf2.can_double_jump 0

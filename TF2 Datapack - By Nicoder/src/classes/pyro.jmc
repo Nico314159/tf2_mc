@@ -250,7 +250,7 @@ class Class.Pyro {
 
 		execute at @s
 				rotated as @p[tag=origin] 
-				run function player_motion:api/launch_looking;
+				run function player_motion:api/enchantment/launch_local_xyz;
 	}
 	function change_projectile_team() {
 		// Change team behavior
